@@ -1,0 +1,3 @@
+{"Image": "/usr/bin/kmod", "CommandLine": "insmod /lib/modules/6.1.0/demo_mod.ko", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/kmod", "CommandLine": "kmod list", "CurrentDirectory": "/tmp"}
+{"Image": "/usr/bin/cat", "CommandLine": "cat /tmp/insmod.log", "CurrentDirectory": "/tmp"}

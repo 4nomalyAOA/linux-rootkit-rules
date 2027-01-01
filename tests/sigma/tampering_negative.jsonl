@@ -1,0 +1,4 @@
+{"Image": "/usr/sbin/auditctl", "CommandLine": "auditctl -l", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/rm", "CommandLine": "rm /tmp/test.txt", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/cat", "CommandLine": "cat /var/log/syslog", "CurrentDirectory": "/var/log"}
+{"Image": "/usr/bin/xterm", "CommandLine": "xterm -l /var/log/x", "CurrentDirectory": "/root"}

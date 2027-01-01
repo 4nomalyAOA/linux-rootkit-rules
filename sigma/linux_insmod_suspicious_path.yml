@@ -1,0 +1,40 @@
+title: Linux Kernel Module Loaded from a User-Writable Directory
+id: 83584f00-cbfe-45f7-b1e4-19c9ea750a04
+status: experimental
+description: >
+  Detects a kernel module being loaded with insmod from a temporary or user directory
+  (/tmp, /var/tmp, /dev/shm). Legitimate modules are usually installed under /lib/modules,
+  so this may indicate a rootkit being deployed.
+references:
+  - https://attack.mitre.org/techniques/T1547/006/
+  - https://man7.org/linux/man-pages/man8/insmod.8.html
+author: 4nomaly
+date: 2026-12-31
+tags:
+  - attack.persistence
+  - attack.t1547.006
+  - attack.stealth
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - "/insmod"
+      - "/kmod"
+  selection_insmod:
+    CommandLine|contains: "insmod"
+  selection_cmd:
+    CommandLine|contains:
+      - "/tmp/"
+      - "/dev/shm/"
+  selection_dir:
+    CurrentDirectory|startswith:
+      - "/tmp"
+      - "/var/tmp"
+      - "/dev/shm"
+  condition: selection_img and selection_insmod and (selection_cmd or selection_dir)
+falsepositives:
+  - Kernel module developers testing their own modules
+  - Software installers extracting driver modules to a temporary directory
+level: high

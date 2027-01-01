@@ -1,0 +1,42 @@
+title: Linux Audit Disabled or Logs Cleared
+id: 9addf95c-0e75-4bbc-ad27-7b06d37d2111
+status: experimental
+description: >
+  Detects attempts to disable Linux auditing or delete audit rules with auditctl, or to delete or truncate
+  log files under /var/log. Attackers and rootkit operators do this to hide their activity.
+  Shell builtins and redirections (unset HISTFILE, > /var/log/auth.log) are not covered.
+references:
+  - https://attack.mitre.org/techniques/T1685/004/
+  - https://attack.mitre.org/techniques/T1685/006/
+  - https://man7.org/linux/man-pages/man8/auditctl.8.html
+author: 4nomaly
+date: 2026-12-31
+tags:
+  - attack.defense-impairment
+  - attack.t1685.004
+  - attack.t1685.006
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_audit:
+    Image|endswith: "/auditctl"
+    CommandLine|contains:
+      - "-e 0"
+      - "-D"
+  selection_eraser:
+    Image|endswith:
+      - "/rm"
+      - "/shred"
+      - "/truncate"
+  selection_logs:
+    CommandLine|contains: "/var/log"
+  selection_dir:
+    CurrentDirectory|startswith: "/var/log"
+  condition: selection_audit or (selection_eraser and (selection_logs or selection_dir))
+falsepositives:
+  - Administrators reloading or reconfiguring audit rules
+  - Scripts or configuration management that reset audit rules
+  - Security testing and lab environments
+  - Log rotation or disk cleanup performed by scripts or administrators
+level: high

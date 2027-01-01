@@ -1,0 +1,2 @@
+Dec 31 11:00:00 labhost kernel: [  123.456789] demo_mod: loading out-of-tree module taints kernel
+Dec 31 11:00:01 labhost kernel: [  124.000000] demo_mod: module verification failed: signature and/or required key missing - tainting kernel

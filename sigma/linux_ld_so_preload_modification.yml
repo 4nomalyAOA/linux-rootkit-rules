@@ -1,0 +1,32 @@
+title: Linux Modification of /etc/ld.so.preload
+id: f392e566-aa18-437e-a38c-0873dfd99365
+status: experimental
+description: >
+  Detects the creation or modification of /etc/ld.so.preload. Libraries listed in this file
+  are loaded into almost every dynamically linked program, which userland rootkits abuse
+  to hook functions and hide files or processes.
+  Requires an auditd watch limited to writes and attribute changes (-w /etc/ld.so.preload -p wa),
+  otherwise read accesses may also match.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+  - https://man7.org/linux/man-pages/man8/ld.so.8.html
+author: 4nomaly
+date: 2026-12-31
+tags:
+  - attack.persistence
+  - attack.stealth
+  - attack.t1574.006
+  - attack.t1014
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: "PATH"
+    name: "/etc/ld.so.preload"
+  condition: selection
+falsepositives:
+  - Installation or update of monitoring or security agents that use ld.so.preload (e.g. Dynatrace OneAgent)
+  - libarmmem on Raspberry Pi OS
+  - Administrators manually preloading a library
+level: high

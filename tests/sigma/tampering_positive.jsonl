@@ -1,0 +1,5 @@
+{"Image": "/usr/sbin/auditctl", "CommandLine": "auditctl -e 0", "CurrentDirectory": "/root"}
+{"Image": "/usr/sbin/auditctl", "CommandLine": "auditctl -D", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/rm", "CommandLine": "rm /var/log/auth.log", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/truncate", "CommandLine": "truncate -s 0 /var/log/syslog", "CurrentDirectory": "/root"}
+{"Image": "/usr/bin/shred", "CommandLine": "shred -u auth.log", "CurrentDirectory": "/var/log"}

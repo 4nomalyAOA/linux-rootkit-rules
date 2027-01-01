@@ -1,0 +1,2 @@
+{"type": "PATH", "name": "/etc/ld.so.preload", "nametype": "CREATE"}
+{"type": "PATH", "name": "/etc/ld.so.preload", "nametype": "NORMAL"}

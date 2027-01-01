@@ -1,0 +1,10 @@
+alert dns $HOME_NET any -> any any ( \
+    msg:"Possible DNS tunneling - very long domain label"; \
+    dns.query; \
+    pcre:"/[a-z0-9-]{40,}\./i"; \
+    threshold: type threshold, track by_src, count 10 , seconds 60 ; \
+    classtype: bad-unknown; \
+    reference:url,attack.mitre.org/techniques/T1071/004/; \
+    metadata:author 4nomaly, created_at 2027_01_01; \
+    sid:1000001; rev:1;)
+

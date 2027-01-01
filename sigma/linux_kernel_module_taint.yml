@@ -1,0 +1,30 @@
+title: Linux Kernel Tainted by Unsigned or Out-of-Tree Module
+id: 078ca6ec-db8d-4f0c-94f8-faeaf438b293
+status: experimental
+description: >
+  Detects kernel log messages emitted when an unsigned or out-of-tree module is loaded and taints the kernel.
+  Rootkits delivered as loadable kernel modules usually trigger one of these messages.
+references:
+  - https://docs.kernel.org/admin-guide/tainted-kernels.html
+  - https://attack.mitre.org/techniques/T1547/006
+author: 4nomaly
+date: 2026-12-31
+tags:
+  - attack.persistence
+  - attack.stealth
+  - attack.t1547.006
+  - attack.t1014
+logsource:
+  product: linux
+  service: syslog
+detection:
+  selection_msg:
+    - "signature and/or required key missing - tainting kernel"
+    - "loading out-of-tree module taints kernel"
+  condition: selection_msg
+falsepositives:
+  - NVIDIA drivers
+  - VirtualBox
+  - DKMS modules
+  - WireGuard on old kernels
+level: medium

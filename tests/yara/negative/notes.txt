@@ -1,0 +1,1 @@
+vermagic= register_kprobe getdents64 are words in a text file
