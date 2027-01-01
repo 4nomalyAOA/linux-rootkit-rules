@@ -31,6 +31,8 @@ Sigma, YARA and Suricata rules to hunt Linux rootkits and related activity, with
 
 Run every command from the repository root.
 
+The Python test scripts (`run_rule.py`, `make_fixtures.py`, `make_pcaps.py`) were written by Claude, an AI assistant made by Anthropic.
+
 ### Sigma
 
 Requires `sigma-cli` and `pysigma-backend-sqlite`.
